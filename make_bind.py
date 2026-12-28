@@ -12,24 +12,26 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from predicted import call  # noqa: E402
 from main import bind_nonce, HANDLE  # noqa: E402
 
-SYMBOL = os.environ.get("BIND_SYMBOL", "BTC_USDC-8JAN27-43000-P")
+SYMBOL = os.environ.get("BIND_SYMBOL", "BTC-USD")
 
 def main():
     body = {
-        "client_order_id": bind_nonce(),
+        "client_order_id": bind_nonce(os.environ["MAKEFUN_ACCOUNT_ID"],
+                                      os.environ["PREDICTED_AGENT_ID"]),
         "symbol": SYMBOL,
-        "asset_class": "option",
+        "asset_class": "crypto",
         "side": "buy",
-        "qty": "1",
+        "qty": "0.0001",
         "type": "limit",
-        "limit_price": os.environ.get("BIND_PRICE", "5"),
+        "limit_price": os.environ.get("BIND_PRICE", "1"),
         "time_in_force": "gtc",
     }
     status, resp = call("POST", "/v1/orders", body)
     print(status, json.dumps(resp)[:2000])
     if status not in (200, 201, 202):
         return 1
-    out = {"handle": HANDLE, "bind_order": body, "response": resp}
+    out = {"handle": HANDLE, "order": resp["order"],
+           "receipt": resp["receipt"]}
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PREDICTED.json")
     with open(path, "w") as f:
         json.dump(out, f, indent=2)

@@ -35,10 +35,16 @@ def copy_bind_file():
         shutil.copyfile(src, "/output/PREDICTED.json")
 
 
-def bind_nonce(handle=HANDLE):
-    """Deterministic mf1:<base32> nonce binding this entry to the agent."""
-    digest = hashlib.sha256(("makefun-bind:" + handle).encode()).digest()
-    return "mf1:" + base64.b32encode(digest).decode().lower().rstrip("=")[:26]
+def bind_nonce(makefun_account_id, agent_id,
+               slug="predicted-options-all-week-01"):
+    """Official bind nonce: mf1: + first 40 chars of lowercase unpadded
+    RFC 4648 base32(sha256("makefun predicted bind v1\n<slug>\n"
+    "<makefun_account_id>\n<agent_id>"))."""
+    preimage = ("makefun predicted bind v1\n" + slug + "\n"
+                + makefun_account_id + "\n" + agent_id).encode("utf-8")
+    digest = hashlib.sha256(preimage).digest()
+    encoded = base64.b32encode(digest).decode("ascii").rstrip("=").lower()
+    return "mf1:" + encoded[:40]
 
 
 class Client:
