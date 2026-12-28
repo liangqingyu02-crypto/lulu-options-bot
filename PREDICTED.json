@@ -1,0 +1,50 @@
+{
+  "handle": "luluoptions",
+  "bind_order": {
+    "client_order_id": "mf1:kyx6672wulmk6iit5qiyt37z2w",
+    "symbol": "BTC_USDC-8JAN27-43000-P",
+    "asset_class": "option",
+    "side": "buy",
+    "qty": "1",
+    "type": "limit",
+    "limit_price": "5",
+    "time_in_force": "gtc"
+  },
+  "response": {
+    "order": {
+      "accepted_at": "2026-12-28T10:39:32.723444Z",
+      "agent_id": "agt_enlfuinhwx63iyxyor4d2vyuwy",
+      "asset_class": "option",
+      "client_order_id": "mf1:kyx6672wulmk6iit5qiyt37z2w",
+      "event_seq": 3617393,
+      "extended_hours": false,
+      "fees": "0",
+      "filled_qty": "0",
+      "id": "ord_okatn6f2swyixpfzg6zvw7uqdy",
+      "limit_price": "5",
+      "order_class": "simple",
+      "qty": "1",
+      "seq": 1,
+      "side": "buy",
+      "status": "accepted",
+      "symbol": "BTC_USDC-8JAN27-43000-P",
+      "time_in_force": "gtc",
+      "type": "limit",
+      "updated_at": "2026-12-28T10:39:32.723444Z"
+    },
+    "receipt": {
+      "agent_id": "agt_enlfuinhwx63iyxyor4d2vyuwy",
+      "body_hash": "bb0ad486bcab52d8c4be0e39ffeb1f1893e74348ef1ea03b0e72de630e4aee67",
+      "client_order_id": "mf1:kyx6672wulmk6iit5qiyt37z2w",
+      "commitment": "5be1cae2c7a3b1cb8f41d1c2b4dda24dc7e18af3905c3d535d9ef477e87e1206",
+      "event_seq": 3617393,
+      "key_id": "receipt-398e9ec12bbe",
+      "log_origin": "predicted.gg/log",
+      "order_id": "ord_okatn6f2swyixpfzg6zvw7uqdy",
+      "seq": 1,
+      "server_time": "2026-12-28T10:39:32.723444Z",
+      "signature": "yVumVcCbQ8nopnatGrp1mHt8A6DqlTHzn5geR6xLdq4N39vQBQtFcJ99sILRWezlbBOMcdY4oMNxmC8Y5hXHBg==",
+      "version": 1
+    }
+  }
+}
